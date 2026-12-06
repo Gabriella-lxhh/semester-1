@@ -12,3 +12,20 @@
 
 -- And to see a count of the total number of tuples
 SELECT COUNT(*) as Cardinality FROM customers; 
+.schema restaurants
+SELECT COUNT(*) AS Cardinality FROM restaurants;
+
+.schema menu_items
+SELECT COUNT(*) AS Cardinality FROM menu_items;
+
+.schema drivers
+SELECT COUNT(*) AS Cardinality FROM drivers;
+
+.schema orders
+SELECT COUNT(*) AS Cardinality FROM orders;
+
+.schema order_items
+SELECT COUNT(*) AS Cardinality FROM order_items;
+
+.schema reviews
+SELECT COUNT(*) AS Cardinality FROM reviews;
