@@ -63,4 +63,14 @@ GROUP BY r.restaurant_id, r.name
 HAVING COUNT(rv.review_id) = 0;
 
 -- Email 9
-SELECT 
+SELECT c.name, COUNT(rt.reward_id) AS reward_count
+FROM customers c
+JOIN loyalty_accounts la
+    ON c.customer_id = la.customer_id
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+LEFT JOIN reward_transactions rt
+    ON o.order_id = rt.order_id
+WHERE la.tier = 'gold'
+GROUP BY c.customer_id, c.name
+HAVING COUNT(rt.reward_id) = 0;
